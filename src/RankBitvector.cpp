@@ -4,11 +4,8 @@
 
 int popcount(uint64_t x)
 {
-	//https://gcc.gnu.org/onlinedocs/gcc-4.8.4/gcc/X86-Built-in-Functions.html
-	// return __builtin_popcountll(x);
-	//for some reason __builtin_popcount takes 21 instructions so call assembly directly
-	__asm__("popcnt %0, %0" : "+r" (x));
-	return x;
+	// compiles to a single popcnt (x86 with -mpopcnt) or cnt (ARM) instruction
+	return __builtin_popcountll(x);
 }
 
 RankBitvector::RankBitvector() :

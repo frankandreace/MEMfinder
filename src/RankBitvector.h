@@ -18,6 +18,8 @@ public:
 	bool get(size_t index) const;
 	void set(size_t index, bool value);
 	size_t rankOne(size_t index) const;
+	// CLUSTEROPT: prefetch the rank block holding index (10 words: absolute rank, packed relative ranks, 8 bit words)
+	void prefetch(size_t index) const { const uint64_t* p = values.data() + (index / 512) * 10; __builtin_prefetch(p); __builtin_prefetch(p + 9); }
 	size_t rankZero(size_t index) const;
 	void clear();
 	void save(std::ostream& stream) const;
